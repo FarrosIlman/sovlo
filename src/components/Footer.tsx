@@ -4,7 +4,6 @@ import { buildWhatsAppUrl } from "@/data/sovlo";
 
 export function Footer() {
   const waMain = buildWhatsAppUrl("Halo SOVLO, saya ingin bertanya mengenai koleksi.");
-  const waSize = buildWhatsAppUrl("Halo SOVLO, saya ingin melihat panduan ukuran.");
   const waShipping = buildWhatsAppUrl("Halo SOVLO, saya ingin menanyakan info pengiriman.");
   const waExchange = buildWhatsAppUrl("Halo SOVLO, saya ingin menanyakan kebijakan penukaran.");
 
@@ -27,7 +26,7 @@ export function Footer() {
 
         <nav aria-label="Kanal SOVLO" className="flex flex-col items-start gap-[var(--space-1)]">
           <a
-            href="https://instagram.com"
+            href="https://instagram.com/wearsovlo"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[var(--off-white)] underline underline-offset-4"
@@ -47,9 +46,7 @@ export function Footer() {
 
         <nav aria-label="Informasi layanan" className="flex flex-col items-start gap-[var(--space-1)]">
           <a
-            href={waSize}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#panduan-ukuran"
             className="text-[var(--off-white)] underline underline-offset-4"
           >
             Panduan ukuran

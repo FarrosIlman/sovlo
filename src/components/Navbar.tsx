@@ -15,7 +15,6 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const waMain = buildWhatsAppUrl("Halo SOVLO, saya ingin bertanya mengenai koleksi.");
-  const waSize = buildWhatsAppUrl("Halo SOVLO, saya ingin melihat panduan ukuran.");
   const waShipping = buildWhatsAppUrl("Halo SOVLO, saya ingin menanyakan info pengiriman.");
 
   useEffect(() => {
@@ -59,9 +58,7 @@ export function Navbar() {
           </span>
           <div className="hidden sm:flex items-center gap-[var(--space-2)]">
             <a
-              href={waSize}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#panduan-ukuran"
               className="text-[var(--off-white)] underline underline-offset-4"
             >
               Panduan ukuran

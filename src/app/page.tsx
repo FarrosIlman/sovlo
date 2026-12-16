@@ -5,6 +5,7 @@ import { MaterialSection } from "@/components/MaterialSection";
 import { Navbar } from "@/components/Navbar";
 import { NewsletterSection } from "@/components/NewsletterSection";
 import { ServiceStrip } from "@/components/ServiceStrip";
+import { SizeGuideSection } from "@/components/SizeGuideSection";
 import { StorySection } from "@/components/StorySection";
 
 export default function HomePage() {
@@ -17,6 +18,7 @@ export default function HomePage() {
         <StorySection />
         <ServiceStrip />
         <CollectionSection />
+        <SizeGuideSection />
         <NewsletterSection />
       </main>
       <Footer />

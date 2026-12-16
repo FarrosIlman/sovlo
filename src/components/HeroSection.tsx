@@ -14,7 +14,7 @@ export function HeroSection() {
           </text>
         </svg>
 
-        <img src={IMAGES.hero} alt="Model memakai koleksi SOVLO" width={367} height={1053} loading="eager" decoding="sync" fetchPriority="high" className="absolute bottom-0 left-1/2 z-10 h-[78%] w-auto -translate-x-1/2 object-contain grayscale md:h-[96%]" />
+        <img src={IMAGES.hero} alt="Model memakai koleksi SOVLO" width={367} height={1053} loading="eager" decoding="sync" fetchPriority="high" className="absolute bottom-0 left-1/2 z-10 h-[78%] w-auto -translate-x-1/2 object-contain grayscale transition-[filter] duration-500 hover:grayscale-0 motion-reduce:transition-none md:h-[96%]" />
 
         <h1 className="sovlo-caps absolute left-4 top-8 z-20 md:left-8 md:top-12">
           Essential<br />forms, quiet<br />presence.

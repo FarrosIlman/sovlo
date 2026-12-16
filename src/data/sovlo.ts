@@ -23,6 +23,22 @@ export interface ServiceHighlight {
   description: string;
 }
 
+export interface TopSizeRow {
+  size: string;
+  chest: number;
+  length: number;
+  shoulder: number;
+  sleeve: number;
+}
+
+export interface BottomSizeRow {
+  size: string;
+  waist: string;
+  thigh: number;
+  length: number;
+  hem: number;
+}
+
 export const WHATSAPP_NUMBER = "6280000000000";
 
 export function buildWhatsAppUrl(message: string): string {
@@ -108,7 +124,7 @@ export const SERVICE_HIGHLIGHTS: ServiceHighlight[] = [
   {
     id: "sizing",
     title: "Panduan ukuran",
-    description: "Konsultasi ukuran langsung lewat WhatsApp",
+    description: "Tabel ukuran S–XL tersedia di halaman ini",
   },
   {
     id: "shipping",
@@ -120,4 +136,19 @@ export const SERVICE_HIGHLIGHTS: ServiceHighlight[] = [
     title: "Penukaran mudah",
     description: "Kebijakan tukar ukuran yang transparan",
   },
+];
+
+
+export const SIZE_GUIDE_TOPS: TopSizeRow[] = [
+  { size: "S", chest: 53, length: 70, shoulder: 45, sleeve: 60 },
+  { size: "M", chest: 56, length: 72, shoulder: 47, sleeve: 61 },
+  { size: "L", chest: 59, length: 74, shoulder: 49, sleeve: 62 },
+  { size: "XL", chest: 62, length: 76, shoulder: 51, sleeve: 63 },
+];
+
+export const SIZE_GUIDE_BOTTOMS: BottomSizeRow[] = [
+  { size: "S (29–30)", waist: "76–79", thigh: 32, length: 99, hem: 20 },
+  { size: "M (31–32)", waist: "80–83", thigh: 33.5, length: 101, hem: 21 },
+  { size: "L (33–34)", waist: "84–88", thigh: 35, length: 103, hem: 22 },
+  { size: "XL (35–36)", waist: "89–93", thigh: 36.5, length: 104, hem: 23 },
 ];
