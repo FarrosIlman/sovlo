@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  --charcoal: #1C1C1E;  /* teks utama, tombol, footer */
+  --off-white: #F5F4F0; /* latar utama */
+  --espresso: #3B2F2F;  /* section cerita brand, hover tombol */
+  --taupe: #8C8275;     /* garis, ikon, teks besar saja */
+  --navy: #1E293B;      /* tautan, fokus keyboard */
+
+  --font-display: "Jost", "Futura", sans-serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", sans-serif;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 32px;
+  --space-4: 64px;
+  --space-5: 128px;
+
+  --radius: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--off-white);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--charcoal);
+  background-color: var(--off-white);
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 17px;
+  }
+}
+
+/* Keyboard focus styles */
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+[data-surface="dark"] :focus-visible {
+  outline: 2px solid var(--off-white);
+  outline-offset: 2px;
+}
+
+/* Typography scale */
+.sovlo-wordmark {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@media (min-width: 1024px) {
+  .sovlo-wordmark {
+    font-size: 24px;
+  }
+}
+
+.sovlo-hero-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+@media (min-width: 1024px) {
+  .sovlo-hero-title {
+    font-size: 72px;
+  }
+}
+
+.sovlo-section-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+@media (min-width: 1024px) {
+  .sovlo-section-title {
+    font-size: 40px;
+  }
+}
+
+.sovlo-btn-text {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.sovlo-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .sovlo-container {
+    padding-inline: var(--space-3);
+  }
+}
+
+/* Single allowed animation: subtle fade on hero */
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-fade {
+  animation: heroFade 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-fade {
+    animation: none;
+  }
+}
+
+/* Gaya editorial monokrom */
+:root { --stone: #E7E6E2; }
+header { background-color: var(--stone); }
+header .sovlo-btn-text { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--charcoal); }
+.sovlo-caps { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.28em; line-height: 2.1; }
+.sovlo-btn { display: inline-block; background: var(--charcoal); color: var(--off-white); padding: 14px 28px; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+.sovlo-btn:hover { background: var(--espresso); }
+.sovlo-link { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: underline; text-underline-offset: 6px; }
