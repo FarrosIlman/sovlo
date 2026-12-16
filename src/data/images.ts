@@ -1,13 +1,13 @@
 export const IMAGES = {
-  hero: "/images/hero.png",
-  banner: "/images/banner.png",
-  bahan: "/images/bahan.png",
-  bordir: "/images/bordir.png",
-  label: "/images/label.png",
+  hero: "/images/hero.webp",
+  banner: "/images/banner.webp",
+  bahan: "/images/bahan.webp",
+  bordir: "/images/bordir.webp",
+  label: "/images/label.webp",
   products: {
-    "kemeja-esensial": "/images/kemeja.png",
-    "celana-lurus": "/images/celana.png",
-    "overshirt-ringan": "/images/overshirt.png",
-    "kaus-rapi": "/images/kaus.png",
+    "kemeja-esensial": "/images/kemeja.webp",
+    "celana-lurus": "/images/celana.webp",
+    "overshirt-ringan": "/images/overshirt.webp",
+    "kaus-rapi": "/images/kaus.webp",
   } as Record<string, string>,
 };

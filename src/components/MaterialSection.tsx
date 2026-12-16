@@ -10,7 +10,7 @@ export function MaterialSection() {
         {MATERIAL_POINTS.map((point, i) => (
           <article key={point.label} className="flex items-center gap-5">
             <div className="h-32 w-24 shrink-0 overflow-hidden bg-[var(--stone)]">
-              <img src={photos[i]} alt="" className="h-full w-full object-cover object-top grayscale" />
+              <img src={photos[i]} alt="" width={864} height={1152} loading="eager" decoding="async" className="h-full w-full object-cover object-top grayscale" />
             </div>
             <div>
               <h2 className="text-[17px] font-medium uppercase tracking-[0.08em]">{point.label}</h2>

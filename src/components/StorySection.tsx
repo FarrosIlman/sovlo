@@ -13,7 +13,7 @@ export function StorySection() {
           <a href="#koleksi" className="sovlo-btn mt-6">Jelajahi koleksi</a>
         </div>
         <div className="flex h-[380px] items-end justify-center overflow-hidden md:h-[460px]">
-          <img src={IMAGES.banner} alt="Model SOVLO" className="h-full w-auto object-contain object-bottom grayscale" />
+          <img src={IMAGES.banner} alt="Model SOVLO" width={678} height={1034} loading="eager" decoding="async" className="h-full w-auto object-contain object-bottom grayscale" />
         </div>
       </div>
     </section>

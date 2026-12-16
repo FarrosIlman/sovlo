@@ -1,8 +1,8 @@
 import Image from "next/image";
-import sovloHitam from "@/assets/sovlo_hitam.png";
-import sovloPutih from "@/assets/sovlo_putih.png";
-import soHitam from "@/assets/so_hitam.png";
-import soPutih from "@/assets/so_putiih.png";
+import sovloHitam from "@/assets/sovlo_hitam.webp";
+import sovloPutih from "@/assets/sovlo_putih.webp";
+import soHitam from "@/assets/so_hitam.webp";
+import soPutih from "@/assets/so_putih.webp";
 
 interface SovloLogoProps {
   variant?: "dark" | "light";
@@ -25,14 +25,16 @@ export function SovloWordmark({
 
   return (
     <span
-      className={`relative block overflow-hidden aspect-[5.8/1] select-none ${className}`}
+      className={`block select-none ${className}`}
       aria-hidden={decorative || undefined}
     >
       <Image
         src={src}
         alt={decorative ? "" : "SOVLO"}
         priority={priority}
-        className="w-[126%] max-w-none h-auto absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+        loading={priority ? undefined : "eager"}
+        unoptimized
+        className="w-full h-auto block pointer-events-none"
       />
     </span>
   );
@@ -49,16 +51,16 @@ export function SovloMonogram({
 
   return (
     <span
-      className={`relative block overflow-hidden aspect-[4/5] select-none ${
-        tonal ? "opacity-25" : ""
-      } ${className}`}
+      className={`block select-none ${tonal ? "opacity-25" : ""} ${className}`}
       aria-hidden={decorative || undefined}
     >
       <Image
         src={src}
         alt={decorative ? "" : "Monogram SO SOVLO"}
         priority={priority}
-        className="w-[178%] max-w-none h-auto absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+        loading={priority ? undefined : "eager"}
+        unoptimized
+        className="w-full h-auto block pointer-events-none"
       />
     </span>
   );

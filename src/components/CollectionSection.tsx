@@ -15,7 +15,7 @@ export function CollectionSection() {
           {PRODUCTS.map((p) => (
             <a key={p.id} href={wa(`Halo SOVLO, saya ingin memesan ${p.name} (${p.color}).`)} target="_blank" rel="noopener noreferrer" className="group block">
               <div className="aspect-[4/5] overflow-hidden bg-[var(--stone)]">
-                <img src={IMAGES.products[p.id]} alt={p.imageAlt} loading="lazy" className="h-full w-full object-cover object-top grayscale transition-transform duration-300 group-hover:scale-105" />
+                <img src={IMAGES.products[p.id]} alt={p.imageAlt} width={864} height={1152} loading="eager" decoding="async" className="h-full w-full object-cover object-top grayscale transition-transform duration-300 group-hover:scale-105" />
               </div>
               <h3 className="mt-3 font-medium">{p.name}</h3>
               <p className="text-[14px]">{p.color}, {p.price}</p>
