@@ -1,11 +1,15 @@
+"use client";
+
 import { CopyrightYear } from "@/components/CopyrightYear";
+import { useLanguage } from "@/components/LanguageProvider";
 import { SovloMonogram, SovloWordmark } from "@/components/SovloBrand";
 import { buildWhatsAppUrl } from "@/data/sovlo";
 
 export function Footer() {
-  const waMain = buildWhatsAppUrl("Halo SOVLO, saya ingin bertanya mengenai koleksi.");
-  const waShipping = buildWhatsAppUrl("Halo SOVLO, saya ingin menanyakan info pengiriman.");
-  const waExchange = buildWhatsAppUrl("Halo SOVLO, saya ingin menanyakan kebijakan penukaran.");
+  const { t } = useLanguage();
+  const waMain = buildWhatsAppUrl(t.footer.waMessages.main);
+  const waShipping = buildWhatsAppUrl(t.footer.waMessages.shipping);
+  const waExchange = buildWhatsAppUrl(t.footer.waMessages.exchange);
 
   return (
     <footer
@@ -19,12 +23,12 @@ export function Footer() {
             Essential Forms, Quiet Presence.
           </p>
           <p className="text-[13px] text-[var(--off-white)]/80">
-            Since 2026
+            {t.footer.since}
           </p>
           <SovloMonogram variant="light" tonal decorative className="w-12" />
         </div>
 
-        <nav aria-label="Kanal SOVLO" className="flex flex-col items-start gap-[var(--space-1)]">
+        <nav aria-label={t.footer.ariaChannels} className="flex flex-col items-start gap-[var(--space-1)]">
           <a
             href="https://instagram.com/wearsovlo"
             target="_blank"
@@ -41,15 +45,17 @@ export function Footer() {
           >
             WhatsApp
           </a>
-          <span className="text-[var(--off-white)]">[marketplace]</span>
+          <span className="text-[var(--off-white)]/70">
+            {t.footer.marketplaceComingSoon}
+          </span>
         </nav>
 
-        <nav aria-label="Informasi layanan" className="flex flex-col items-start gap-[var(--space-1)]">
+        <nav aria-label={t.footer.ariaServices} className="flex flex-col items-start gap-[var(--space-1)]">
           <a
             href="#panduan-ukuran"
             className="text-[var(--off-white)] underline underline-offset-4"
           >
-            Panduan ukuran
+            {t.footer.links.sizeGuide}
           </a>
           <a
             href={waShipping}
@@ -57,7 +63,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="text-[var(--off-white)] underline underline-offset-4"
           >
-            Pengiriman
+            {t.footer.links.shipping}
           </a>
           <a
             href={waExchange}
@@ -65,7 +71,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="text-[var(--off-white)] underline underline-offset-4"
           >
-            Penukaran
+            {t.footer.links.exchange}
           </a>
           <p className="mt-[var(--space-2)] text-[14px] text-[var(--off-white)]">
             <CopyrightYear />

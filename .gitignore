@@ -1,5 +1,8 @@
 node_modules/
 .next/
 out/
+.env
 .env*.local
 next-env.d.ts
+sovlo-landing-page.md
+*tsbuildinfo

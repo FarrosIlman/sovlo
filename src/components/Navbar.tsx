@@ -1,21 +1,69 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 import { SovloWordmark } from "@/components/SovloBrand";
+import type { Locale } from "@/data/i18n";
 import { buildWhatsAppUrl } from "@/data/sovlo";
 
-const NAV_LINKS = [
-  { href: "#koleksi", label: "Koleksi" },
-  { href: "#material", label: "Material" },
-  { href: "#cerita", label: "Cerita" },
-];
+function LanguageSwitcher({
+  locale,
+  onChange,
+  ariaLabel,
+  darkSurface = false,
+}: {
+  locale: Locale;
+  onChange: (next: Locale) => void;
+  ariaLabel: string;
+  darkSurface?: boolean;
+}) {
+  const activeClass = darkSurface
+    ? "text-[var(--off-white)] underline underline-offset-4"
+    : "text-[var(--charcoal)] underline underline-offset-4";
+  const idleClass = darkSurface
+    ? "text-[var(--off-white)]/60 hover:text-[var(--off-white)]"
+    : "text-[var(--charcoal)]/60 hover:text-[var(--charcoal)]";
+
+  return (
+    <div role="group" aria-label={ariaLabel} className="inline-flex items-center gap-1.5">
+      <button
+        type="button"
+        onClick={() => onChange("id")}
+        aria-pressed={locale === "id"}
+        className={`cursor-pointer text-[11px] font-medium tracking-[0.06em] ${
+          locale === "id" ? activeClass : idleClass
+        }`}
+      >
+        ID
+      </button>
+      <span aria-hidden="true" className="h-2.5 w-px bg-[var(--taupe)]" />
+      <button
+        type="button"
+        onClick={() => onChange("en")}
+        aria-pressed={locale === "en"}
+        className={`cursor-pointer text-[11px] font-medium tracking-[0.06em] ${
+          locale === "en" ? activeClass : idleClass
+        }`}
+      >
+        EN
+      </button>
+    </div>
+  );
+}
 
 export function Navbar() {
+  const { locale, setLocale, t } = useLanguage();
   const [hasScrolled, setHasScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const waMain = buildWhatsAppUrl("Halo SOVLO, saya ingin bertanya mengenai koleksi.");
-  const waShipping = buildWhatsAppUrl("Halo SOVLO, saya ingin menanyakan info pengiriman.");
+  const navLinks = [
+    { href: "#koleksi", label: t.nav.links.collection },
+    { href: "#material", label: t.nav.links.material },
+    { href: "#cerita", label: t.nav.links.story },
+  ];
+
+  const waMain = buildWhatsAppUrl(t.nav.waMessages.main);
+  const waShipping = buildWhatsAppUrl(t.nav.waMessages.shipping);
 
   useEffect(() => {
     const onScroll = () => {
@@ -52,35 +100,45 @@ export function Navbar() {
         data-surface="dark"
         className="bg-[var(--charcoal)] text-[var(--off-white)] text-[11px] tracking-[0.06em]"
       >
-        <div className="sovlo-container flex h-8 items-center justify-between">
+        <div className="sovlo-container flex h-8 items-center justify-between gap-2">
           <span className="text-[var(--off-white)]">
             Essential Forms, Quiet Presence.
           </span>
-          <div className="hidden sm:flex items-center gap-[var(--space-2)]">
-            <a
-              href="#panduan-ukuran"
-              className="text-[var(--off-white)] underline underline-offset-4"
-            >
-              Panduan ukuran
-            </a>
-            <span aria-hidden="true" className="h-3 w-px bg-[var(--taupe)]" />
-            <a
-              href={waShipping}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[var(--off-white)] underline underline-offset-4"
-            >
-              Pengiriman
-            </a>
-            <span aria-hidden="true" className="h-3 w-px bg-[var(--taupe)]" />
-            <a
-              href={waMain}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[var(--off-white)] underline underline-offset-4"
-            >
-              WhatsApp
-            </a>
+          <div className="flex items-center gap-[var(--space-2)]">
+            <div className="hidden sm:flex items-center gap-[var(--space-2)]">
+              <a
+                href="#panduan-ukuran"
+                className="text-[var(--off-white)] underline underline-offset-4"
+              >
+                {t.nav.topLinks.sizeGuide}
+              </a>
+              <span aria-hidden="true" className="h-3 w-px bg-[var(--taupe)]" />
+              <a
+                href={waShipping}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--off-white)] underline underline-offset-4"
+              >
+                {t.nav.topLinks.shipping}
+              </a>
+              <span aria-hidden="true" className="h-3 w-px bg-[var(--taupe)]" />
+              <a
+                href={waMain}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--off-white)] underline underline-offset-4"
+              >
+                {t.nav.topLinks.whatsapp}
+              </a>
+              <span aria-hidden="true" className="h-3 w-px bg-[var(--taupe)]" />
+            </div>
+
+            <LanguageSwitcher
+              locale={locale}
+              onChange={setLocale}
+              ariaLabel={t.nav.ariaLanguageGroup}
+              darkSurface
+            />
           </div>
         </div>
       </div>
@@ -95,10 +153,10 @@ export function Navbar() {
         <div className="sovlo-container grid h-[68px] grid-cols-3 items-center">
           <div className="flex items-center justify-start">
             <nav
-              aria-label="Navigasi utama"
+              aria-label={t.nav.ariaMainNav}
               className="hidden md:flex items-center gap-[var(--space-3)]"
             >
-              {NAV_LINKS.map((item) => (
+              {navLinks.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -116,14 +174,14 @@ export function Navbar() {
               aria-controls="mobile-menu-panel"
               className="md:hidden sovlo-btn-text text-[var(--charcoal)] py-2 px-1"
             >
-              Menu
+              {t.nav.menuButton}
             </button>
           </div>
 
           <div className="flex items-center justify-center">
             <a
               href="#hero"
-              aria-label="SOVLO — Kembali ke atas"
+              aria-label={t.nav.ariaTopLogo}
               className="py-1"
             >
               <SovloWordmark
@@ -150,7 +208,7 @@ export function Navbar() {
                 <rect x="3" y="5" width="18" height="14" rx="1" />
                 <path d="M3 7l9 6 9-6" />
               </svg>
-              <span>Daftar kabar</span>
+              <span>{t.nav.links.updates}</span>
             </a>
 
             <a
@@ -170,7 +228,7 @@ export function Navbar() {
                 <path d="M6 7h12l1 12H5L6 7z" />
                 <path d="M9 7a3 3 0 0 1 6 0" />
               </svg>
-              <span>WhatsApp</span>
+              <span>{t.nav.topLinks.whatsapp}</span>
             </a>
           </div>
         </div>
@@ -180,7 +238,7 @@ export function Navbar() {
             id="mobile-menu-panel"
             role="dialog"
             aria-modal="true"
-            aria-label="Menu navigasi"
+            aria-label={t.nav.ariaMobileDialog}
             className="fixed inset-0 z-50 bg-[var(--off-white)] flex flex-col justify-between p-[var(--space-2)] md:hidden"
           >
             <div className="flex items-center justify-between py-2 border-b border-[var(--taupe)]">
@@ -190,15 +248,15 @@ export function Navbar() {
                 onClick={() => setMenuOpen(false)}
                 className="sovlo-btn-text text-[var(--charcoal)] py-2 px-1"
               >
-                Tutup
+                {t.nav.closeButton}
               </button>
             </div>
 
             <nav
-              aria-label="Navigasi mobile"
+              aria-label={t.nav.ariaMobileNav}
               className="flex flex-col gap-[var(--space-3)] my-auto"
             >
-              {NAV_LINKS.map((item) => (
+              {navLinks.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -209,17 +267,31 @@ export function Navbar() {
                 </a>
               ))}
               <a
+                href="#panduan-ukuran"
+                onClick={() => setMenuOpen(false)}
+                className="sovlo-section-title text-[var(--charcoal)] text-left"
+              >
+                {t.nav.topLinks.sizeGuide}
+              </a>
+              <a
                 href="#daftar-kabar"
                 onClick={() => setMenuOpen(false)}
                 className="sovlo-section-title text-[var(--charcoal)] text-left"
               >
-                Daftar kabar
+                {t.nav.links.updates}
               </a>
             </nav>
 
-            <p className="text-[14px] text-[var(--charcoal)]">
-              Essential Forms, Quiet Presence.
-            </p>
+            <div className="flex items-center justify-between">
+              <p className="text-[14px] text-[var(--charcoal)]">
+                Essential Forms, Quiet Presence.
+              </p>
+              <LanguageSwitcher
+                locale={locale}
+                onChange={setLocale}
+                ariaLabel={t.nav.ariaLanguageGroup}
+              />
+            </div>
           </div>
         )}
       </header>

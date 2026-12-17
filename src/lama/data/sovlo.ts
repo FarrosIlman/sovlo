@@ -26,7 +26,7 @@ export interface ServiceHighlight {
   description: string;
 }
 
-export const WHATSAPP_NUMBER = "6280000000000";
+export const WHATSAPP_NUMBER = "6281903411015";
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

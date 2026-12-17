@@ -1,3 +1,6 @@
+"use client";
+
+import { useLanguage } from "@/components/LanguageProvider";
 import { SERVICE_HIGHLIGHTS, type ServiceHighlight } from "@/data/sovlo";
 
 function ServiceIcon({ id }: { id: ServiceHighlight["id"] }) {
@@ -62,25 +65,30 @@ function ServiceIcon({ id }: { id: ServiceHighlight["id"] }) {
 }
 
 export function ServiceStrip() {
+  const { t } = useLanguage();
+
   return (
     <section
-      aria-label="Layanan SOVLO"
+      aria-label={t.services.ariaLabel}
       className="bg-[var(--off-white)] text-[var(--charcoal)] border-b border-[var(--taupe)]/30 py-10 lg:py-12"
     >
       <div className="sovlo-container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        {SERVICE_HIGHLIGHTS.map((item) => (
-          <div key={item.id} className="flex items-start gap-4 text-left">
-            <ServiceIcon id={item.id} />
-            <div>
-              <h3 className="text-[14px] font-medium text-[var(--charcoal)]">
-                {item.title}
-              </h3>
-              <p className="mt-0.5 text-[13px] leading-[1.5] text-[var(--charcoal)]">
-                {item.description}
-              </p>
+        {SERVICE_HIGHLIGHTS.map((item) => {
+          const localized = t.services.items[item.id];
+          return (
+            <div key={item.id} className="flex items-start gap-4 text-left">
+              <ServiceIcon id={item.id} />
+              <div>
+                <h3 className="text-[14px] font-medium text-[var(--charcoal)]">
+                  {localized.title}
+                </h3>
+                <p className="mt-0.5 text-[13px] leading-[1.5] text-[var(--charcoal)]">
+                  {localized.description}
+                </p>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

@@ -33,13 +33,16 @@ export interface TopSizeRow {
 
 export interface BottomSizeRow {
   size: string;
+  inch: string;
   waist: string;
   thigh: number;
   length: number;
   hem: number;
 }
 
-export const WHATSAPP_NUMBER = "6280000000000";
+export const AVAILABLE_SIZES = ["S", "M", "L", "XL"] as const;
+
+export const WHATSAPP_NUMBER = "6281903411015";
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -48,12 +51,12 @@ export function buildWhatsAppUrl(message: string): string {
 export const PRODUCTS: ProductItem[] = [
   {
     id: "kemeja-esensial",
-    name: "Kemeja Esensial",
-    description: "Kerah rapi, potongan santai",
+    name: "Essential Relaxed Shirt",
+    description: "Kerah terstruktur dengan potongan santai yang rapi sepanjang hari",
     color: "Off-White",
-    price: "[isi harga]",
+    price: "",
     imageFile: "kemeja.jpg",
-    imageAlt: "Kemeja Esensial warna Off-White dengan kerah rapi dan potongan santai",
+    imageAlt: "Essential Relaxed Shirt warna Off-White dengan kerah terstruktur dan potongan santai",
     placeholderBg: "#8C8275",
     placeholderText: "#1C1C1E",
     detailBg: "#3B2F2F",
@@ -61,12 +64,12 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "celana-lurus",
-    name: "Celana Lurus",
-    description: "Garis jatuh bersih dari pinggang",
+    name: "Tailored Straight Trousers",
+    description: "Potongan lurus dengan lipit halus dan jatuh kain yang bersih dari pinggang",
     color: "Charcoal",
-    price: "[isi harga]",
+    price: "",
     imageFile: "celana.jpg",
-    imageAlt: "Celana Lurus warna Charcoal dengan garis jatuh bersih dari pinggang",
+    imageAlt: "Tailored Straight Trousers warna Charcoal dengan lipit halus dan jatuh kain bersih",
     placeholderBg: "#1C1C1E",
     placeholderText: "#F5F4F0",
     detailBg: "#1E293B",
@@ -74,12 +77,12 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "overshirt-ringan",
-    name: "Overshirt Ringan",
-    description: "Lapisan luar tanpa kesan berat",
+    name: "Structured Light Overshirt",
+    description: "Lapisan luar berstruktur ringan untuk transisi kasual ke formal",
     color: "Espresso",
-    price: "[isi harga]",
+    price: "",
     imageFile: "overshirt.jpg",
-    imageAlt: "Overshirt Ringan warna Espresso sebagai lapisan luar tanpa kesan berat",
+    imageAlt: "Structured Light Overshirt warna Espresso sebagai lapisan luar berstruktur ringan",
     placeholderBg: "#3B2F2F",
     placeholderText: "#F5F4F0",
     detailBg: "#1C1C1E",
@@ -87,12 +90,12 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "kaus-rapi",
-    name: "Kaus Rapi",
-    description: "Dasar bersih untuk lapisan dalam",
+    name: "Heavyweight Essential Tee",
+    description: "Kaus katun tebal berpotongan rapi sebagai dasar layering harian",
     color: "Warm Taupe",
-    price: "[isi harga]",
+    price: "",
     imageFile: "kaus.jpg",
-    imageAlt: "Kaus Rapi warna Warm Taupe",
+    imageAlt: "Heavyweight Essential Tee warna Warm Taupe berpotongan rapi",
     placeholderBg: "#8C8275",
     placeholderText: "#1C1C1E",
     detailBg: "#1C1C1E",
@@ -103,7 +106,7 @@ export const PRODUCTS: ProductItem[] = [
 export const MATERIAL_POINTS: MaterialPoint[] = [
   {
     label: "Bahan",
-    value: "[isi jenis kain dan gramasi]",
+    value: "Katun pilihan bernapas — detail spesifikasi segera hadir",
   },
   {
     label: "Bordir tonal",
@@ -147,8 +150,8 @@ export const SIZE_GUIDE_TOPS: TopSizeRow[] = [
 ];
 
 export const SIZE_GUIDE_BOTTOMS: BottomSizeRow[] = [
-  { size: "S (29–30)", waist: "76–79", thigh: 32, length: 99, hem: 20 },
-  { size: "M (31–32)", waist: "80–83", thigh: 33.5, length: 101, hem: 21 },
-  { size: "L (33–34)", waist: "84–88", thigh: 35, length: 103, hem: 22 },
-  { size: "XL (35–36)", waist: "89–93", thigh: 36.5, length: 104, hem: 23 },
+  { size: "S", inch: "29–30", waist: "76–79", thigh: 32, length: 99, hem: 20 },
+  { size: "M", inch: "31–32", waist: "80–83", thigh: 33.5, length: 101, hem: 21 },
+  { size: "L", inch: "33–34", waist: "84–88", thigh: 35, length: 103, hem: 22 },
+  { size: "XL", inch: "35–36", waist: "89–93", thigh: 36.5, length: 104, hem: 23 },
 ];

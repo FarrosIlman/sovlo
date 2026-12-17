@@ -1,3 +1,6 @@
+"use client";
+
+import { useLanguage } from "@/components/LanguageProvider";
 import {
   SIZE_GUIDE_BOTTOMS,
   SIZE_GUIDE_TOPS,
@@ -5,9 +8,8 @@ import {
 } from "@/data/sovlo";
 
 export function SizeGuideSection() {
-  const waConsult = buildWhatsAppUrl(
-    "Halo SOVLO, saya ingin konsultasi ukuran yang paling pas."
-  );
+  const { t } = useLanguage();
+  const waConsult = buildWhatsAppUrl(t.sizeGuide.waConsult);
 
   return (
     <section
@@ -21,10 +23,10 @@ export function SizeGuideSection() {
             id="panduan-ukuran-heading"
             className="sovlo-section-title uppercase text-[var(--charcoal)] text-left"
           >
-            Panduan ukuran
+            {t.sizeGuide.heading}
           </h2>
           <p className="text-[14px] text-[var(--charcoal)]">
-            Semua ukuran dalam sentimeter (cm)
+            {t.sizeGuide.unitNote}
           </p>
         </div>
 
@@ -32,27 +34,21 @@ export function SizeGuideSection() {
           {/* Tabel 1: Atasan */}
           <div>
             <h3 className="text-[16px] font-medium text-[var(--charcoal)]">
-              Atasan (Kemeja, Overshirt, Kaus)
+              {t.sizeGuide.topsTitle}
             </h3>
             <div className="mt-3 overflow-x-auto">
-              <table className="w-full border-collapse text-left text-[15px] text-[var(--charcoal)]">
+              <table className="w-full border-collapse text-left tabular-nums text-[13px] sm:text-[15px] text-[var(--charcoal)]">
                 <thead>
-                  <tr className="border-b border-[var(--taupe)]/40">
-                    <th scope="col" className="py-3 pr-4 font-medium">
-                      Ukuran
-                    </th>
-                    <th scope="col" className="py-3 pr-4 font-medium">
-                      Lebar dada
-                    </th>
-                    <th scope="col" className="py-3 pr-4 font-medium">
-                      Panjang
-                    </th>
-                    <th scope="col" className="py-3 pr-4 font-medium">
-                      Bahu
-                    </th>
-                    <th scope="col" className="py-3 pr-4 font-medium">
-                      Lengan
-                    </th>
+                  <tr className="border-b border-[var(--taupe)]/40 text-[12px] sm:text-[13px] text-[var(--charcoal)]/75">
+                    {t.sizeGuide.topsHeaders.map((header) => (
+                      <th
+                        key={header}
+                        scope="col"
+                        className="whitespace-nowrap py-3 pr-3 last:pr-0 sm:pr-4 font-medium"
+                      >
+                        {header}
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
@@ -61,13 +57,24 @@ export function SizeGuideSection() {
                       key={row.size}
                       className="border-b border-[var(--taupe)]/40"
                     >
-                      <th scope="row" className="py-3 pr-4 font-medium">
+                      <th
+                        scope="row"
+                        className="whitespace-nowrap py-3 pr-3 sm:pr-4 font-medium"
+                      >
                         {row.size}
                       </th>
-                      <td className="py-3 pr-4">{row.chest}</td>
-                      <td className="py-3 pr-4">{row.length}</td>
-                      <td className="py-3 pr-4">{row.shoulder}</td>
-                      <td className="py-3 pr-4">{row.sleeve}</td>
+                      <td className="whitespace-nowrap py-3 pr-3 sm:pr-4">
+                        {row.chest}
+                      </td>
+                      <td className="whitespace-nowrap py-3 pr-3 sm:pr-4">
+                        {row.length}
+                      </td>
+                      <td className="whitespace-nowrap py-3 pr-3 sm:pr-4">
+                        {row.shoulder}
+                      </td>
+                      <td className="whitespace-nowrap py-3 pr-0">
+                        {row.sleeve}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -78,27 +85,21 @@ export function SizeGuideSection() {
           {/* Tabel 2: Bawahan */}
           <div>
             <h3 className="text-[16px] font-medium text-[var(--charcoal)]">
-              Bawahan (Celana Lurus)
+              {t.sizeGuide.bottomsTitle}
             </h3>
             <div className="mt-3 overflow-x-auto">
-              <table className="w-full border-collapse text-left text-[15px] text-[var(--charcoal)]">
+              <table className="w-full border-collapse text-left tabular-nums text-[13px] sm:text-[15px] text-[var(--charcoal)]">
                 <thead>
-                  <tr className="border-b border-[var(--taupe)]/40">
-                    <th scope="col" className="py-3 pr-4 font-medium">
-                      Ukuran
-                    </th>
-                    <th scope="col" className="py-3 pr-4 font-medium">
-                      Pinggang
-                    </th>
-                    <th scope="col" className="py-3 pr-4 font-medium">
-                      Paha
-                    </th>
-                    <th scope="col" className="py-3 pr-4 font-medium">
-                      Panjang
-                    </th>
-                    <th scope="col" className="py-3 pr-4 font-medium">
-                      Lebar bawah
-                    </th>
+                  <tr className="border-b border-[var(--taupe)]/40 text-[12px] sm:text-[13px] text-[var(--charcoal)]/75">
+                    {t.sizeGuide.bottomsHeaders.map((header) => (
+                      <th
+                        key={header}
+                        scope="col"
+                        className="whitespace-nowrap py-3 pr-3 last:pr-0 sm:pr-4 font-medium"
+                      >
+                        {header}
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
@@ -107,13 +108,27 @@ export function SizeGuideSection() {
                       key={row.size}
                       className="border-b border-[var(--taupe)]/40"
                     >
-                      <th scope="row" className="py-3 pr-4 font-medium">
-                        {row.size}
+                      <th
+                        scope="row"
+                        className="whitespace-nowrap py-3 pr-3 sm:pr-4 font-medium"
+                      >
+                        <span>{row.size}</span>
+                        <span className="block text-[11px] font-normal text-[var(--charcoal)]/65 sm:inline sm:ml-1.5 sm:text-[13px]">
+                          ({row.inch})
+                        </span>
                       </th>
-                      <td className="py-3 pr-4">{row.waist}</td>
-                      <td className="py-3 pr-4">{row.thigh}</td>
-                      <td className="py-3 pr-4">{row.length}</td>
-                      <td className="py-3 pr-4">{row.hem}</td>
+                      <td className="whitespace-nowrap py-3 pr-3 sm:pr-4">
+                        {row.waist}
+                      </td>
+                      <td className="whitespace-nowrap py-3 pr-3 sm:pr-4">
+                        {row.thigh}
+                      </td>
+                      <td className="whitespace-nowrap py-3 pr-3 sm:pr-4">
+                        {row.length}
+                      </td>
+                      <td className="whitespace-nowrap py-3 pr-0">
+                        {row.hem}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -123,9 +138,7 @@ export function SizeGuideSection() {
         </div>
 
         <div className="mt-6 max-w-[65ch] text-[14px] text-[var(--charcoal)]">
-          <p>
-            Potongan relaxed tailored. Pilih ukuran yang biasa dipakai untuk jatuh santai, atau turun satu ukuran untuk siluet lebih pas. Toleransi ukuran &plusmn;1&ndash;2 cm.
-          </p>
+          <p>{t.sizeGuide.fitNote}</p>
           <p className="mt-3">
             <a
               href={waConsult}
@@ -133,7 +146,7 @@ export function SizeGuideSection() {
               rel="noopener noreferrer"
               className="sovlo-btn-text text-[var(--navy)] underline underline-offset-4"
             >
-              Konsultasi ukuran lewat WhatsApp
+              {t.sizeGuide.consultCta}
             </a>
           </p>
         </div>
