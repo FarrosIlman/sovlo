@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { SovloWordmark } from "@/components/SovloBrand";
@@ -57,9 +58,9 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinks = [
-    { href: "#koleksi", label: t.nav.links.collection },
-    { href: "#material", label: t.nav.links.material },
-    { href: "#cerita", label: t.nav.links.story },
+    { href: "/#koleksi", label: t.nav.links.collection },
+    { href: "/#material", label: t.nav.links.material },
+    { href: "/#cerita", label: t.nav.links.story },
   ];
 
   const waMain = buildWhatsAppUrl(t.nav.waMessages.main);
@@ -106,12 +107,12 @@ export function Navbar() {
           </span>
           <div className="flex items-center gap-[var(--space-2)]">
             <div className="hidden sm:flex items-center gap-[var(--space-2)]">
-              <a
-                href="#panduan-ukuran"
+              <Link
+                href="/#panduan-ukuran"
                 className="text-[var(--off-white)] underline underline-offset-4"
               >
                 {t.nav.topLinks.sizeGuide}
-              </a>
+              </Link>
               <span aria-hidden="true" className="h-3 w-px bg-[var(--taupe)]" />
               <a
                 href={waShipping}
@@ -157,13 +158,13 @@ export function Navbar() {
               className="hidden md:flex items-center gap-[var(--space-3)]"
             >
               {navLinks.map((item) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   className="text-[13px] font-medium tracking-[0.06em] text-[var(--navy)] underline underline-offset-4 decoration-transparent hover:decoration-[var(--navy)]"
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
             </nav>
 
@@ -179,8 +180,8 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center justify-center">
-            <a
-              href="#hero"
+            <Link
+              href="/"
               aria-label={t.nav.ariaTopLogo}
               className="py-1"
             >
@@ -189,12 +190,12 @@ export function Navbar() {
                 priority
                 className="w-[110px] md:w-[132px]"
               />
-            </a>
+            </Link>
           </div>
 
           <div className="flex items-center justify-end gap-[var(--space-3)]">
-            <a
-              href="#daftar-kabar"
+            <Link
+              href="/#daftar-kabar"
               className="hidden md:inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[0.06em] text-[var(--navy)] underline underline-offset-4 decoration-transparent hover:decoration-[var(--navy)]"
             >
               <svg
@@ -209,7 +210,7 @@ export function Navbar() {
                 <path d="M3 7l9 6 9-6" />
               </svg>
               <span>{t.nav.links.updates}</span>
-            </a>
+            </Link>
 
             <a
               href={waMain}
@@ -257,29 +258,29 @@ export function Navbar() {
               className="flex flex-col gap-[var(--space-3)] my-auto"
             >
               {navLinks.map((item) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
                   className="sovlo-section-title text-[var(--charcoal)] text-left"
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#panduan-ukuran"
+              <Link
+                href="/#panduan-ukuran"
                 onClick={() => setMenuOpen(false)}
                 className="sovlo-section-title text-[var(--charcoal)] text-left"
               >
                 {t.nav.topLinks.sizeGuide}
-              </a>
-              <a
-                href="#daftar-kabar"
+              </Link>
+              <Link
+                href="/#daftar-kabar"
                 onClick={() => setMenuOpen(false)}
                 className="sovlo-section-title text-[var(--charcoal)] text-left"
               >
                 {t.nav.links.updates}
-              </a>
+              </Link>
             </nav>
 
             <div className="flex items-center justify-between">

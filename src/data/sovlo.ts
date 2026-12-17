@@ -1,11 +1,30 @@
+export type ProductAvailability =
+  | "coming_soon"
+  | "pre_order"
+  | "available"
+  | "sold_out";
+
+export type ProductCategory = "top" | "bottom";
+
+export type SizeCode = "S" | "M" | "L" | "XL";
+
 export interface ProductItem {
   id: string;
+  slug: string;
+  category: ProductCategory;
   name: string;
   description: string;
   color: string;
   price: string;
+  availability: ProductAvailability;
+  availableSizes: readonly SizeCode[];
   imageFile: string;
+  gallery: string[];
   imageAlt: string;
+  marketplace?: {
+    shopee?: string;
+    tokopedia?: string;
+  };
   placeholderBg: string;
   placeholderText: string;
   detailBg: string;
@@ -40,7 +59,7 @@ export interface BottomSizeRow {
   hem: number;
 }
 
-export const AVAILABLE_SIZES = ["S", "M", "L", "XL"] as const;
+export const AVAILABLE_SIZES: readonly SizeCode[] = ["S", "M", "L", "XL"];
 
 export const WHATSAPP_NUMBER = "6281903411015";
 
@@ -51,12 +70,24 @@ export function buildWhatsAppUrl(message: string): string {
 export const PRODUCTS: ProductItem[] = [
   {
     id: "kemeja-esensial",
+    slug: "kemeja-esensial",
+    category: "top",
     name: "Essential Relaxed Shirt",
     description: "Kerah terstruktur dengan potongan santai yang rapi sepanjang hari",
     color: "Off-White",
     price: "",
+    availability: "coming_soon",
+    availableSizes: ["S", "M", "L", "XL"],
     imageFile: "kemeja.jpg",
-    imageAlt: "Essential Relaxed Shirt warna Off-White dengan kerah terstruktur dan potongan santai",
+    gallery: [
+      "/images/kemeja.webp",
+      "/images/label.webp",
+      "/images/bordir.webp",
+      "/images/bahan.webp",
+    ],
+    imageAlt:
+      "Essential Relaxed Shirt warna Off-White dengan kerah terstruktur dan potongan santai",
+    marketplace: {},
     placeholderBg: "#8C8275",
     placeholderText: "#1C1C1E",
     detailBg: "#3B2F2F",
@@ -64,12 +95,24 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "celana-lurus",
+    slug: "celana-lurus",
+    category: "bottom",
     name: "Tailored Straight Trousers",
-    description: "Potongan lurus dengan lipit halus dan jatuh kain yang bersih dari pinggang",
+    description:
+      "Potongan lurus dengan lipit halus dan jatuh kain yang bersih dari pinggang",
     color: "Charcoal",
     price: "",
+    availability: "coming_soon",
+    availableSizes: ["S", "M", "L", "XL"],
     imageFile: "celana.jpg",
-    imageAlt: "Tailored Straight Trousers warna Charcoal dengan lipit halus dan jatuh kain bersih",
+    gallery: [
+      "/images/celana.webp",
+      "/images/bahan.webp",
+      "/images/bordir.webp",
+    ],
+    imageAlt:
+      "Tailored Straight Trousers warna Charcoal dengan lipit halus dan jatuh kain bersih",
+    marketplace: {},
     placeholderBg: "#1C1C1E",
     placeholderText: "#F5F4F0",
     detailBg: "#1E293B",
@@ -77,12 +120,25 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "overshirt-ringan",
+    slug: "overshirt-ringan",
+    category: "top",
     name: "Structured Light Overshirt",
-    description: "Lapisan luar berstruktur ringan untuk transisi kasual ke formal",
+    description:
+      "Lapisan luar berstruktur ringan untuk transisi kasual ke formal",
     color: "Espresso",
     price: "",
+    availability: "coming_soon",
+    availableSizes: ["S", "M", "L", "XL"],
     imageFile: "overshirt.jpg",
-    imageAlt: "Structured Light Overshirt warna Espresso sebagai lapisan luar berstruktur ringan",
+    gallery: [
+      "/images/overshirt.webp",
+      "/images/bordir.webp",
+      "/images/bahan.webp",
+      "/images/label.webp",
+    ],
+    imageAlt:
+      "Structured Light Overshirt warna Espresso sebagai lapisan luar berstruktur ringan",
+    marketplace: {},
     placeholderBg: "#3B2F2F",
     placeholderText: "#F5F4F0",
     detailBg: "#1C1C1E",
@@ -90,18 +146,29 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "kaus-rapi",
+    slug: "kaus-rapi",
+    category: "top",
     name: "Heavyweight Essential Tee",
-    description: "Kaus katun tebal berpotongan rapi sebagai dasar layering harian",
+    description:
+      "Kaus katun tebal berpotongan rapi sebagai dasar layering harian",
     color: "Warm Taupe",
     price: "",
+    availability: "coming_soon",
+    availableSizes: ["S", "M", "L", "XL"],
     imageFile: "kaus.jpg",
+    gallery: ["/images/kaus.webp", "/images/bahan.webp", "/images/label.webp"],
     imageAlt: "Heavyweight Essential Tee warna Warm Taupe berpotongan rapi",
+    marketplace: {},
     placeholderBg: "#8C8275",
     placeholderText: "#1C1C1E",
     detailBg: "#1C1C1E",
     detailText: "#F5F4F0",
   },
 ];
+
+export function getProductBySlug(slug: string): ProductItem | undefined {
+  return PRODUCTS.find((item) => item.slug === slug);
+}
 
 export const MATERIAL_POINTS: MaterialPoint[] = [
   {
@@ -140,7 +207,6 @@ export const SERVICE_HIGHLIGHTS: ServiceHighlight[] = [
     description: "Kebijakan tukar ukuran yang transparan",
   },
 ];
-
 
 export const SIZE_GUIDE_TOPS: TopSizeRow[] = [
   { size: "S", chest: 53, length: 70, shoulder: 45, sleeve: 60 },

@@ -1,3 +1,5 @@
+import type { ProductAvailability } from "@/data/sovlo";
+
 export type Locale = "id" | "en";
 
 export interface ProductTranslation {
@@ -6,6 +8,9 @@ export interface ProductTranslation {
   color: string;
   imageAlt: string;
   waMessage: string;
+  fabricNote: string;
+  fitNote: string;
+  details: [string, string, string];
 }
 
 export interface Translations {
@@ -75,6 +80,7 @@ export interface Translations {
     viewAll: string;
     orderBtn: string;
     modalOrderCta: string;
+    viewDetailsLink: string;
     sizeGuideLink: string;
     closeModal: string;
     priceFallback: string;
@@ -82,6 +88,18 @@ export interface Translations {
     sizeConnector: string;
     waCatalog: string;
     products: Record<string, ProductTranslation>;
+  };
+  productDetail: {
+    breadcrumbHome: string;
+    breadcrumbCollection: string;
+    statusLabels: Record<ProductAvailability, string>;
+    ctaLabels: Record<ProductAvailability, string>;
+    marketplaceLabel: string;
+    fabricHeading: string;
+    careHeading: string;
+    sizeChartHeading: string;
+    relatedHeading: string;
+    careInstructions: [string, string, string, string];
   };
   sizeGuide: {
     heading: string;
@@ -220,6 +238,7 @@ export const DICTIONARY: Record<Locale, Translations> = {
       viewAll: "Lihat semua",
       orderBtn: "Pesan",
       modalOrderCta: "Pesan lewat WhatsApp",
+      viewDetailsLink: "Lihat detail produk",
       sizeGuideLink: "Panduan ukuran",
       closeModal: "Tutup",
       priceFallback: "Segera hadir",
@@ -236,6 +255,15 @@ export const DICTIONARY: Record<Locale, Translations> = {
             "Essential Relaxed Shirt warna Off-White dengan kerah terstruktur dan potongan santai",
           waMessage:
             "Halo SOVLO, saya ingin memesan Essential Relaxed Shirt (Off-White).",
+          fabricNote:
+            "Katun twill tenun halus yang bernapas dan lembut di kulit — spesifikasi gramasi lengkap segera diumumkan.",
+          fitNote:
+            "Potongan relaxed tailored yang jatuh rapi tanpa terasa kaku.",
+          details: [
+            "Kerah terstruktur dengan jahitan tepi rapi",
+            "Bordir monogram SO tonal di ujung manset",
+            "Label kerah tenun halus dan hangtag cotton paper",
+          ],
         },
         "celana-lurus": {
           name: "Tailored Straight Trousers",
@@ -246,6 +274,15 @@ export const DICTIONARY: Record<Locale, Translations> = {
             "Tailored Straight Trousers warna Charcoal dengan lipit halus dan jatuh kain bersih",
           waMessage:
             "Halo SOVLO, saya ingin memesan Tailored Straight Trousers (Charcoal).",
+          fabricNote:
+            "Kain campuran terstruktur dengan drape vertikal bersih dan tahan kusut — spesifikasi gramasi segera diumumkan.",
+          fitNote:
+            "Garis lurus dari pinggang hingga mata kaki untuk transisi kantor ke malam.",
+          details: [
+            "Lipit depan halus untuk ruang gerak nyaman",
+            "Bordir monogram SO tonal di saku belakang",
+            "Kancing tonal tersembunyi dan jahitan dalam bersih",
+          ],
         },
         "overshirt-ringan": {
           name: "Structured Light Overshirt",
@@ -256,6 +293,15 @@ export const DICTIONARY: Record<Locale, Translations> = {
             "Structured Light Overshirt warna Espresso sebagai lapisan luar berstruktur ringan",
           waMessage:
             "Halo SOVLO, saya ingin memesan Structured Light Overshirt (Espresso).",
+          fabricNote:
+            "Katun bertekstur ringan dengan struktur bahu rapi tanpa terasa berat — spesifikasi gramasi segera diumumkan.",
+          fitNote:
+            "Didesain sedikit lapang agar nyaman melapisi kemeja atau kaus.",
+          details: [
+            "Konstruksi lapisan luar ringan bernapas untuk iklim tropis",
+            "Saku dada minimalis dengan jahitan presisi",
+            "Bordir monogram SO tonal di manset",
+          ],
         },
         "kaus-rapi": {
           name: "Heavyweight Essential Tee",
@@ -265,8 +311,44 @@ export const DICTIONARY: Record<Locale, Translations> = {
           imageAlt: "Heavyweight Essential Tee warna Warm Taupe berpotongan rapi",
           waMessage:
             "Halo SOVLO, saya ingin memesan Heavyweight Essential Tee (Warm Taupe).",
+          fabricNote:
+            "Katun jersey tebal dengan permukaan padat yang menjaga siluet kerah — spesifikasi gramasi segera diumumkan.",
+          fitNote:
+            "Bahu turun ringan dengan garis leher rapat dan bersih.",
+          details: [
+            "Rib kerah kokoh yang tidak mudah melar",
+            "Tekstur katun tebal yang tidak menerawang",
+            "Jahitan bahu diperkuat dan label tenun lembut",
+          ],
         },
       },
+    },
+    productDetail: {
+      breadcrumbHome: "Beranda",
+      breadcrumbCollection: "Koleksi",
+      statusLabels: {
+        coming_soon: "Koleksi 01 — Segera Hadir",
+        pre_order: "Pre-Order Dibuka",
+        available: "Tersedia",
+        sold_out: "Stok Habis",
+      },
+      ctaLabels: {
+        coming_soon: "Daftar Minat via WhatsApp",
+        pre_order: "Pre-Order via WhatsApp",
+        available: "Pesan lewat WhatsApp",
+        sold_out: "Kabari Jika Restock",
+      },
+      marketplaceLabel: "Juga tersedia di",
+      fabricHeading: "Material & Detail",
+      careHeading: "Perawatan Kain",
+      sizeChartHeading: "Panduan Ukuran",
+      relatedHeading: "Lengkapi Tampilan",
+      careInstructions: [
+        "Cuci dengan air dingin secara lembut atau gunakan laundry bag",
+        "Gunakan deterjen ringan tanpa pemutih",
+        "Jemur di tempat teduh tanpa paparan matahari langsung",
+        "Setrika dengan suhu sedang dari bagian dalam kain",
+      ],
     },
     sizeGuide: {
       heading: "Panduan ukuran",
@@ -406,6 +488,7 @@ export const DICTIONARY: Record<Locale, Translations> = {
       viewAll: "View all",
       orderBtn: "Order",
       modalOrderCta: "Order via WhatsApp",
+      viewDetailsLink: "View full details",
       sizeGuideLink: "Size guide",
       closeModal: "Close",
       priceFallback: "Coming soon",
@@ -422,6 +505,15 @@ export const DICTIONARY: Record<Locale, Translations> = {
             "Essential Relaxed Shirt in Off-White with a structured collar and relaxed drape",
           waMessage:
             "Hello SOVLO, I would like to order Essential Relaxed Shirt (Off-White).",
+          fabricNote:
+            "Breathable fine-weave cotton twill with a soft handfeel — exact GSM specification coming soon.",
+          fitNote:
+            "Relaxed tailored silhouette that drapes cleanly without stiffness.",
+          details: [
+            "Structured collar with fine edge stitching",
+            "Tone-on-tone SO monogram embroidery on the cuff",
+            "Soft woven collar label and cotton paper hangtag",
+          ],
         },
         "celana-lurus": {
           name: "Tailored Straight Trousers",
@@ -432,6 +524,15 @@ export const DICTIONARY: Record<Locale, Translations> = {
             "Tailored Straight Trousers in Charcoal with subtle pleats and clean vertical drape",
           waMessage:
             "Hello SOVLO, I would like to order Tailored Straight Trousers (Charcoal).",
+          fabricNote:
+            "Structured blended suiting cloth with clean vertical drape and crease recovery — exact GSM coming soon.",
+          fitNote:
+            "Clean straight leg from waist to ankle for effortless day-to-night wear.",
+          details: [
+            "Subtle front pleats for natural movement",
+            "Tone-on-tone SO monogram embroidery at the back pocket",
+            "Concealed tonal closure and clean interior seams",
+          ],
         },
         "overshirt-ringan": {
           name: "Structured Light Overshirt",
@@ -442,6 +543,15 @@ export const DICTIONARY: Record<Locale, Translations> = {
             "Structured Light Overshirt in Espresso for casual-formal layering",
           waMessage:
             "Hello SOVLO, I would like to order Structured Light Overshirt (Espresso).",
+          fabricNote:
+            "Crisp lightweight textured cotton balancing shoulder structure and breathability — exact GSM coming soon.",
+          fitNote:
+            "Cut with subtle ease to layer cleanly over shirts or tees.",
+          details: [
+            "Breathable outer layer tailored for tropical climates",
+            "Minimalist chest pocket with precise stitching",
+            "Tone-on-tone SO monogram embroidery on the cuff",
+          ],
         },
         "kaus-rapi": {
           name: "Heavyweight Essential Tee",
@@ -452,8 +562,44 @@ export const DICTIONARY: Record<Locale, Translations> = {
             "Heavyweight Essential Tee in Warm Taupe cut for everyday layering",
           waMessage:
             "Hello SOVLO, I would like to order Heavyweight Essential Tee (Warm Taupe).",
+          fabricNote:
+            "Dense heavyweight cotton jersey engineered to hold a crisp collar line — exact GSM coming soon.",
+          fitNote:
+            "Slightly relaxed shoulder with a clean, close neckline.",
+          details: [
+            "Structured ribbed collar that retains its shape",
+            "Opaque heavyweight cotton drape",
+            "Reinforced shoulder seams and soft woven neck label",
+          ],
         },
       },
+    },
+    productDetail: {
+      breadcrumbHome: "Home",
+      breadcrumbCollection: "Collection",
+      statusLabels: {
+        coming_soon: "Collection 01 — Coming Soon",
+        pre_order: "Pre-Order Open",
+        available: "In Stock",
+        sold_out: "Sold Out",
+      },
+      ctaLabels: {
+        coming_soon: "Register Interest via WhatsApp",
+        pre_order: "Pre-Order via WhatsApp",
+        available: "Order via WhatsApp",
+        sold_out: "Notify Me on Restock",
+      },
+      marketplaceLabel: "Also available on",
+      fabricHeading: "Materials & Details",
+      careHeading: "Fabric Care",
+      sizeChartHeading: "Size Guide",
+      relatedHeading: "Complete the Look",
+      careInstructions: [
+        "Gentle cold wash or wash inside a mesh laundry bag",
+        "Use mild detergent without bleach",
+        "Dry flat or hang in shade away from direct sunlight",
+        "Steam or iron on medium heat from the inside out",
+      ],
     },
     sizeGuide: {
       heading: "Size guide",

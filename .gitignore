@@ -5,4 +5,5 @@ out/
 .env*.local
 next-env.d.ts
 sovlo-landing-page.md
+*.tsbuildinfo
 *tsbuildinfo

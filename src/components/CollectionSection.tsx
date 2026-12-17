@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { IMAGES } from "@/data/images";
@@ -238,6 +239,14 @@ export function CollectionSection() {
                   >
                     {t.collection.modalOrderCta} ({selectedSize})
                   </a>
+
+                  <Link
+                    href={`/koleksi/${activeProduct.slug}`}
+                    onClick={closeModal}
+                    className="sovlo-link mt-4 inline-block text-[var(--charcoal)]"
+                  >
+                    {t.collection.viewDetailsLink} &rarr;
+                  </Link>
                 </div>
               </div>
             </div>

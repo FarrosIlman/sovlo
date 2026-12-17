@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { CopyrightYear } from "@/components/CopyrightYear";
 import { useLanguage } from "@/components/LanguageProvider";
 import { SovloMonogram, SovloWordmark } from "@/components/SovloBrand";
@@ -51,12 +52,12 @@ export function Footer() {
         </nav>
 
         <nav aria-label={t.footer.ariaServices} className="flex flex-col items-start gap-[var(--space-1)]">
-          <a
-            href="#panduan-ukuran"
+          <Link
+            href="/#panduan-ukuran"
             className="text-[var(--off-white)] underline underline-offset-4"
           >
             {t.footer.links.sizeGuide}
-          </a>
+          </Link>
           <a
             href={waShipping}
             target="_blank"
