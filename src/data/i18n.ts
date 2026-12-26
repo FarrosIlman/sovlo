@@ -2,6 +2,18 @@ import type { ProductAvailability } from "@/data/sovlo";
 
 export type Locale = "id" | "en";
 
+export function buildProductOrderMessage(
+  locale: Locale,
+  name: string,
+  color: string,
+  size: string
+): string {
+  if (locale === "en") {
+    return `Hello SOVLO, I would like to order ${name} (${color}) - Size ${size}. Is it available?`;
+  }
+  return `Halo SOVLO, saya ingin memesan ${name} (${color}) - Ukuran ${size}. Apakah tersedia?`;
+}
+
 export interface ProductTranslation {
   name: string;
   description: string;
@@ -98,12 +110,15 @@ export interface Translations {
     fabricHeading: string;
     careHeading: string;
     sizeChartHeading: string;
+    shippingHeading: string;
+    policyLinkLabel: string;
     relatedHeading: string;
     careInstructions: [string, string, string, string];
   };
   sizeGuide: {
     heading: string;
     unitNote: string;
+    modelReference: string;
     topsTitle: string;
     bottomsTitle: string;
     topsHeaders: [string, string, string, string, string];
@@ -111,6 +126,27 @@ export interface Translations {
     fitNote: string;
     consultCta: string;
     waConsult: string;
+  };
+  policy: {
+    breadcrumbCurrent: string;
+    heading: string;
+    intro: string;
+    shipping: {
+      eyebrow: string;
+      title: string;
+      summary: string;
+      points: [string, string, string];
+    };
+    exchange: {
+      eyebrow: string;
+      title: string;
+      summary: string;
+      points: [string, string, string, string];
+    };
+    helpHeading: string;
+    helpBody: string;
+    helpCta: string;
+    waPolicyHelp: string;
   };
   newsletter: {
     heading: string;
@@ -192,15 +228,16 @@ export const DICTIONARY: Record<Locale, Translations> = {
       items: [
         {
           label: "Bahan",
-          value: "Katun pilihan bernapas — detail spesifikasi segera hadir",
+          value:
+            "Katun pilihan bernapas dengan gramasi terukur 150–240 GSM dan konstruksi jahitan rapat.",
         },
         {
           label: "Bordir tonal",
-          value: "monogram sewarna kain di ujung manset dan saku belakang",
+          value: "monogram SO sewarna kain di ujung manset dan saku belakang",
         },
         {
           label: "Label",
-          value: "wordmark pada label kerah dan hangtag cotton paper",
+          value: "wordmark SOVLO pada label kerah tenun dan hangtag cotton paper",
         },
       ],
     },
@@ -237,7 +274,7 @@ export const DICTIONARY: Record<Locale, Translations> = {
       heading: "Best of SOVLO",
       viewAll: "Lihat semua",
       orderBtn: "Pesan",
-      modalOrderCta: "Pesan lewat WhatsApp",
+      modalOrderCta: "Pesan via WhatsApp",
       viewDetailsLink: "Lihat detail produk",
       sizeGuideLink: "Panduan ukuran",
       closeModal: "Tutup",
@@ -256,11 +293,11 @@ export const DICTIONARY: Record<Locale, Translations> = {
           waMessage:
             "Halo SOVLO, saya ingin memesan Essential Relaxed Shirt (Off-White).",
           fabricNote:
-            "Katun twill tenun halus yang bernapas dan lembut di kulit — spesifikasi gramasi lengkap segera diumumkan.",
+            "Katun Poplin pilihan ~150 GSM, adem, lembut di kulit, dan berstruktur ringan dengan jahitan rapat.",
           fitNote:
             "Potongan relaxed tailored yang jatuh rapi tanpa terasa kaku.",
           details: [
-            "Kerah terstruktur dengan jahitan tepi rapi",
+            "Kerah terstruktur dengan jahitan tepi presisi",
             "Bordir monogram SO tonal di ujung manset",
             "Label kerah tenun halus dan hangtag cotton paper",
           ],
@@ -275,13 +312,13 @@ export const DICTIONARY: Record<Locale, Translations> = {
           waMessage:
             "Halo SOVLO, saya ingin memesan Tailored Straight Trousers (Charcoal).",
           fabricNote:
-            "Kain campuran terstruktur dengan drape vertikal bersih dan tahan kusut — spesifikasi gramasi segera diumumkan.",
+            "Cotton-Twill / Semi-wool terstruktur ~240 GSM dengan lipit depan halus dan jatuh kain vertikal yang bersih.",
           fitNote:
             "Garis lurus dari pinggang hingga mata kaki untuk transisi kantor ke malam.",
           details: [
             "Lipit depan halus untuk ruang gerak nyaman",
             "Bordir monogram SO tonal di saku belakang",
-            "Kancing tonal tersembunyi dan jahitan dalam bersih",
+            "Kancing tonal tersembunyi dan jahitan dalam rapat",
           ],
         },
         "overshirt-ringan": {
@@ -294,13 +331,13 @@ export const DICTIONARY: Record<Locale, Translations> = {
           waMessage:
             "Halo SOVLO, saya ingin memesan Structured Light Overshirt (Espresso).",
           fabricNote:
-            "Katun bertekstur ringan dengan struktur bahu rapi tanpa terasa berat — spesifikasi gramasi segera diumumkan.",
+            "Cotton Twill ringan ~230 GSM yang tahan bentuk dan tetap bernapas untuk kebutuhan layering harian.",
           fitNote:
             "Didesain sedikit lapang agar nyaman melapisi kemeja atau kaus.",
           details: [
             "Konstruksi lapisan luar ringan bernapas untuk iklim tropis",
-            "Saku dada minimalis dengan jahitan presisi",
-            "Bordir monogram SO tonal di manset",
+            "Saku dada minimalis dengan jahitan rapat presisi",
+            "Bordir monogram SO tonal di ujung manset",
           ],
         },
         "kaus-rapi": {
@@ -312,12 +349,12 @@ export const DICTIONARY: Record<Locale, Translations> = {
           waMessage:
             "Halo SOVLO, saya ingin memesan Heavyweight Essential Tee (Warm Taupe).",
           fabricNote:
-            "Katun jersey tebal dengan permukaan padat yang menjaga siluet kerah — spesifikasi gramasi segera diumumkan.",
+            "Heavyweight Combed Cotton ~235 GSM, pre-shrunk, dengan permukaan padat dan kerah rib tebal yang tidak mudah melar.",
           fitNote:
             "Bahu turun ringan dengan garis leher rapat dan bersih.",
           details: [
-            "Rib kerah kokoh yang tidak mudah melar",
-            "Tekstur katun tebal yang tidak menerawang",
+            "Kerah rib tebal berstruktur yang menjaga bentuk",
+            "Tekstur katun tebal pre-shrunk yang tidak menerawang",
             "Jahitan bahu diperkuat dan label tenun lembut",
           ],
         },
@@ -328,31 +365,34 @@ export const DICTIONARY: Record<Locale, Translations> = {
       breadcrumbCollection: "Koleksi",
       statusLabels: {
         coming_soon: "Koleksi 01 — Segera Hadir",
-        pre_order: "Pre-Order Dibuka",
+        pre_order: "Koleksi 01 — Pre-Order",
         available: "Tersedia",
         sold_out: "Stok Habis",
       },
       ctaLabels: {
         coming_soon: "Daftar Minat via WhatsApp",
-        pre_order: "Pre-Order via WhatsApp",
-        available: "Pesan lewat WhatsApp",
+        pre_order: "Pesan via WhatsApp",
+        available: "Pesan via WhatsApp",
         sold_out: "Kabari Jika Restock",
       },
       marketplaceLabel: "Juga tersedia di",
       fabricHeading: "Material & Detail",
       careHeading: "Perawatan Kain",
       sizeChartHeading: "Panduan Ukuran",
+      shippingHeading: "Pengiriman & Penukaran",
+      policyLinkLabel: "Baca kebijakan lengkap",
       relatedHeading: "Lengkapi Tampilan",
       careInstructions: [
-        "Cuci dengan air dingin secara lembut atau gunakan laundry bag",
-        "Gunakan deterjen ringan tanpa pemutih",
-        "Jemur di tempat teduh tanpa paparan matahari langsung",
+        "Cuci dengan air dingin (mode lembut / cuci tangan)",
+        "Balik bagian dalam pakaian saat menjemur di tempat teduh",
+        "Hindari pemutih dan deterjen keras",
         "Setrika dengan suhu sedang dari bagian dalam kain",
       ],
     },
     sizeGuide: {
       heading: "Panduan ukuran",
       unitNote: "Semua ukuran dalam sentimeter (cm)",
+      modelReference: "Model tinggi 176 cm, berat 67 kg — mengenakan ukuran M",
       topsTitle: "Atasan (Shirt, Overshirt, Tee)",
       bottomsTitle: "Bawahan (Tailored Trousers)",
       topsHeaders: ["Ukuran", "Lebar dada", "Panjang", "Bahu", "Lengan"],
@@ -361,6 +401,41 @@ export const DICTIONARY: Record<Locale, Translations> = {
         "Potongan relaxed tailored. Pilih ukuran yang biasa dipakai untuk jatuh santai, atau turun satu ukuran untuk siluet lebih pas. Toleransi ukuran ±1–2 cm.",
       consultCta: "Konsultasi ukuran lewat WhatsApp",
       waConsult: "Halo SOVLO, saya ingin konsultasi ukuran yang paling pas.",
+    },
+    policy: {
+      breadcrumbCurrent: "Pengiriman & Penukaran",
+      heading: "Pengiriman & Penukaran",
+      intro:
+        "Kami menjaga proses pengiriman dan penukaran ukuran tetap sederhana, rapi, dan transparan agar kamu berbelanja dengan tenang.",
+      shipping: {
+        eyebrow: "01 — Pengiriman",
+        title: "Jadwal & Pengemasan",
+        summary:
+          "Pengiriman dilakukan setiap Senin–Sabtu. Pesanan yang terkonfirmasi sebelum pukul 15.00 WIB diproses di hari yang sama.",
+        points: [
+          "Pesanan setelah 15.00 WIB atau pada hari Minggu / libur nasional diproses pada hari kerja berikutnya.",
+          "Setiap pakaian dilipat rapi dan dikemas dengan pelindung agar tiba aman ke seluruh Indonesia.",
+          "Nomor resi pengiriman akan dibagikan langsung melalui WhatsApp setelah paket diserahkan ke ekspedisi.",
+        ],
+      },
+      exchange: {
+        eyebrow: "02 — Penukaran Ukuran",
+        title: "Garansi Tukar Ukuran 7 Hari",
+        summary:
+          "Kami memberikan garansi tukar ukuran maksimal 7 hari sejak paket diterima.",
+        points: [
+          "Produk belum pernah dicuci maupun dipakai untuk beraktivitas.",
+          "Produk dalam kondisi bersih dan bebas aroma parfum atau bau lainnya.",
+          "Label tenun dan hangtag cotton paper masih terpasang utuh.",
+          "Ongkos kirim penukaran ditanggung pembeli — gratis ongkir dua arah apabila terdapat cacat produksi atau salah kirim dari SOVLO.",
+        ],
+      },
+      helpHeading: "Butuh bantuan pesanan atau ukuran?",
+      helpBody:
+        "Hubungi tim kami langsung melalui WhatsApp untuk konfirmasi stok ukuran, pelacakan paket, atau pengajuan penukaran.",
+      helpCta: "Hubungi via WhatsApp",
+      waPolicyHelp:
+        "Halo SOVLO, saya ingin bertanya mengenai pengiriman / penukaran ukuran.",
     },
     newsletter: {
       heading: "Dapatkan kabar koleksi berikutnya",
@@ -442,15 +517,16 @@ export const DICTIONARY: Record<Locale, Translations> = {
       items: [
         {
           label: "Fabric",
-          value: "Selected breathable cotton — full fabric specs coming soon",
+          value:
+            "Breathable selected cotton in measured 150–240 GSM weights with dense, refined stitching.",
         },
         {
           label: "Tonal embroidery",
-          value: "tone-on-tone monogram on the cuff and back pocket",
+          value: "tone-on-tone SO monogram on the cuff and back pocket",
         },
         {
           label: "Label",
-          value: "wordmark on the collar label and cotton paper hangtag",
+          value: "SOVLO wordmark on the woven collar label and cotton paper hangtag",
         },
       ],
     },
@@ -506,11 +582,11 @@ export const DICTIONARY: Record<Locale, Translations> = {
           waMessage:
             "Hello SOVLO, I would like to order Essential Relaxed Shirt (Off-White).",
           fabricNote:
-            "Breathable fine-weave cotton twill with a soft handfeel — exact GSM specification coming soon.",
+            "Selected Cotton Poplin ~150 GSM — breathable, crisp, and lightweight with dense edge stitching.",
           fitNote:
             "Relaxed tailored silhouette that drapes cleanly without stiffness.",
           details: [
-            "Structured collar with fine edge stitching",
+            "Structured collar with precise edge stitching",
             "Tone-on-tone SO monogram embroidery on the cuff",
             "Soft woven collar label and cotton paper hangtag",
           ],
@@ -525,7 +601,7 @@ export const DICTIONARY: Record<Locale, Translations> = {
           waMessage:
             "Hello SOVLO, I would like to order Tailored Straight Trousers (Charcoal).",
           fabricNote:
-            "Structured blended suiting cloth with clean vertical drape and crease recovery — exact GSM coming soon.",
+            "Structured Cotton-Twill / Semi-wool ~240 GSM with subtle front pleats and sharp vertical drape.",
           fitNote:
             "Clean straight leg from waist to ankle for effortless day-to-night wear.",
           details: [
@@ -544,12 +620,12 @@ export const DICTIONARY: Record<Locale, Translations> = {
           waMessage:
             "Hello SOVLO, I would like to order Structured Light Overshirt (Espresso).",
           fabricNote:
-            "Crisp lightweight textured cotton balancing shoulder structure and breathability — exact GSM coming soon.",
+            "Light Cotton Twill ~230 GSM that holds its shape cleanly and breathes well for everyday layering.",
           fitNote:
             "Cut with subtle ease to layer cleanly over shirts or tees.",
           details: [
             "Breathable outer layer tailored for tropical climates",
-            "Minimalist chest pocket with precise stitching",
+            "Minimalist chest pocket with dense precision stitching",
             "Tone-on-tone SO monogram embroidery on the cuff",
           ],
         },
@@ -563,12 +639,12 @@ export const DICTIONARY: Record<Locale, Translations> = {
           waMessage:
             "Hello SOVLO, I would like to order Heavyweight Essential Tee (Warm Taupe).",
           fabricNote:
-            "Dense heavyweight cotton jersey engineered to hold a crisp collar line — exact GSM coming soon.",
+            "Heavyweight Combed Cotton ~235 GSM, pre-shrunk, finished with a structured thick ribbed collar.",
           fitNote:
             "Slightly relaxed shoulder with a clean, close neckline.",
           details: [
-            "Structured ribbed collar that retains its shape",
-            "Opaque heavyweight cotton drape",
+            "Thick ribbed collar engineered to retain its shape",
+            "Opaque pre-shrunk heavyweight cotton drape",
             "Reinforced shoulder seams and soft woven neck label",
           ],
         },
@@ -579,13 +655,13 @@ export const DICTIONARY: Record<Locale, Translations> = {
       breadcrumbCollection: "Collection",
       statusLabels: {
         coming_soon: "Collection 01 — Coming Soon",
-        pre_order: "Pre-Order Open",
+        pre_order: "Collection 01 — Pre-Order",
         available: "In Stock",
         sold_out: "Sold Out",
       },
       ctaLabels: {
         coming_soon: "Register Interest via WhatsApp",
-        pre_order: "Pre-Order via WhatsApp",
+        pre_order: "Order via WhatsApp",
         available: "Order via WhatsApp",
         sold_out: "Notify Me on Restock",
       },
@@ -593,17 +669,20 @@ export const DICTIONARY: Record<Locale, Translations> = {
       fabricHeading: "Materials & Details",
       careHeading: "Fabric Care",
       sizeChartHeading: "Size Guide",
+      shippingHeading: "Shipping & Exchange",
+      policyLinkLabel: "Read full policy",
       relatedHeading: "Complete the Look",
       careInstructions: [
-        "Gentle cold wash or wash inside a mesh laundry bag",
-        "Use mild detergent without bleach",
-        "Dry flat or hang in shade away from direct sunlight",
-        "Steam or iron on medium heat from the inside out",
+        "Wash in cold water (gentle cycle / hand wash)",
+        "Turn garment inside out when drying in the shade",
+        "Avoid bleach and harsh detergents",
+        "Iron on medium heat from the inside out",
       ],
     },
     sizeGuide: {
       heading: "Size guide",
       unitNote: "All measurements in centimeters (cm)",
+      modelReference: "Model is 176 cm / 67 kg, wearing size M",
       topsTitle: "Tops (Shirts, Overshirts, Tees)",
       bottomsTitle: "Bottoms (Tailored Trousers)",
       topsHeaders: ["Size", "Chest width", "Length", "Shoulder", "Sleeve"],
@@ -613,6 +692,41 @@ export const DICTIONARY: Record<Locale, Translations> = {
       consultCta: "Size consultation via WhatsApp",
       waConsult:
         "Hello SOVLO, I would like sizing advice for the best fit.",
+    },
+    policy: {
+      breadcrumbCurrent: "Shipping & Exchange",
+      heading: "Shipping & Exchange",
+      intro:
+        "We keep shipping and size exchanges clear, calm, and straightforward so you can order with confidence.",
+      shipping: {
+        eyebrow: "01 — Shipping",
+        title: "Dispatch & Packaging",
+        summary:
+          "Orders ship Monday–Saturday. Confirmed orders placed before 15:00 WIB are processed the same day.",
+        points: [
+          "Orders placed after 15:00 WIB, or on Sundays / public holidays, ship on the next business day.",
+          "Every piece is folded neatly and packed securely for delivery across Indonesia.",
+          "Tracking details are shared directly via WhatsApp once your parcel is handed to the courier.",
+        ],
+      },
+      exchange: {
+        eyebrow: "02 — Size Exchange",
+        title: "7-Day Size Exchange Guarantee",
+        summary:
+          "You may request a size exchange within 7 days of receiving your parcel.",
+        points: [
+          "Items must be unworn and unwashed.",
+          "Garments must be clean and free of perfume or other scents.",
+          "Woven labels and the original cotton paper hangtag must remain fully attached.",
+          "Exchange shipping fees are borne by the buyer — free two-way shipping applies for any production defect or wrong item sent by SOVLO.",
+        ],
+      },
+      helpHeading: "Need help with shipping or sizing?",
+      helpBody:
+        "Message our team directly on WhatsApp for stock availability, parcel tracking, or size exchange assistance.",
+      helpCta: "Contact via WhatsApp",
+      waPolicyHelp:
+        "Hello SOVLO, I would like to ask about shipping / size exchange.",
     },
     newsletter: {
       heading: "Get updates on upcoming releases",

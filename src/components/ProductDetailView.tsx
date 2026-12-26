@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { buildProductOrderMessage } from "@/data/i18n";
 import {
   AVAILABLE_SIZES,
   PRODUCTS,
@@ -41,14 +42,12 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
   const statusLabel = t.productDetail.statusLabels[product.availability];
   const ctaLabel = t.productDetail.ctaLabels[product.availability];
 
-  const baseWa =
-    localized?.waMessage ??
-    (locale === "en"
-      ? `Hello SOVLO, I would like to order ${name} (${color}).`
-      : `Halo SOVLO, saya ingin memesan ${name} (${color}).`);
-  const waText =
-    baseWa.replace(/\.$/, "") +
-    ` ${t.collection.sizeConnector} ${selectedSize}.`;
+  const waText = buildProductOrderMessage(
+    locale,
+    name,
+    color,
+    selectedSize
+  );
   const waHref = buildWhatsAppUrl(waText);
 
   const galleryImages =
@@ -194,6 +193,10 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 })}
               </div>
 
+              <p className="mt-3 text-[13px] text-[var(--charcoal)]/75">
+                {t.sizeGuide.modelReference}
+              </p>
+
               {product.availability === "sold_out" ? (
                 <Link href="/#daftar-kabar" className="sovlo-btn mt-5 w-full text-center">
                   {ctaLabel}
@@ -277,6 +280,9 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   <span aria-hidden="true">+</span>
                 </summary>
                 <div className="mt-3 overflow-x-auto">
+                  <p className="mb-3 text-[13px] text-[var(--charcoal)]/75">
+                    {t.sizeGuide.modelReference}
+                  </p>
                   {product.category === "top" ? (
                     <table className="w-full border-collapse text-left tabular-nums text-[13px] text-[var(--charcoal)]">
                       <thead>
@@ -339,6 +345,26 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                       </tbody>
                     </table>
                   )}
+                </div>
+              </details>
+
+              {/* 4. Shipping & Exchange Policy Summary */}
+              <details className="border-b border-[var(--taupe)]/35 py-4">
+                <summary className="cursor-pointer list-none text-[13px] font-medium uppercase tracking-[0.08em] text-[var(--charcoal)] flex items-center justify-between">
+                  <span>{t.productDetail.shippingHeading}</span>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <div className="mt-3 space-y-2.5 text-[14px] leading-[1.6] text-[var(--charcoal)]/85">
+                  <p>{t.policy.shipping.summary}</p>
+                  <p>{t.policy.exchange.summary}</p>
+                  <p>
+                    <Link
+                      href="/kebijakan"
+                      className="sovlo-link inline-block pt-1 text-[var(--navy)]"
+                    >
+                      {t.productDetail.policyLinkLabel} &rarr;
+                    </Link>
+                  </p>
                 </div>
               </details>
             </div>

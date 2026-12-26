@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: `${siteUrl}/kebijakan`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
     ...PRODUCTS.map((product) => ({
       url: `${siteUrl}/koleksi/${product.slug}`,
       lastModified,

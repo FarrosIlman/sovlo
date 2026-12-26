@@ -30,6 +30,10 @@ export function SizeGuideSection() {
           </p>
         </div>
 
+        <p className="mt-5 border-l-2 border-[var(--taupe)] pl-3 text-[14px] font-medium text-[var(--charcoal)]">
+          {t.sizeGuide.modelReference}
+        </p>
+
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-10">
           {/* Tabel 1: Atasan */}
           <div>

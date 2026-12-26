@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { buildProductOrderMessage } from "@/data/i18n";
 import { IMAGES } from "@/data/images";
 import { AVAILABLE_SIZES, PRODUCTS, buildWhatsAppUrl } from "@/data/sovlo";
 
@@ -54,14 +55,12 @@ export function CollectionSection() {
     activeProduct && activeProduct.price && activeProduct.price !== "[isi harga]"
       ? activeProduct.price
       : t.collection.priceFallback;
-  const activeBaseWa =
-    activeLocalized?.waMessage ??
-    (locale === "en"
-      ? `Hello SOVLO, I would like to order ${activeName} (${activeColor}).`
-      : `Halo SOVLO, saya ingin memesan ${activeName} (${activeColor}).`);
-  const activeWaText =
-    activeBaseWa.replace(/\.$/, "") +
-    ` ${t.collection.sizeConnector} ${selectedSize}.`;
+  const activeWaText = buildProductOrderMessage(
+    locale,
+    activeName,
+    activeColor,
+    selectedSize
+  );
 
   return (
     <section id="koleksi" aria-labelledby="koleksi-heading" className="py-12 lg:py-20">

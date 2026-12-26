@@ -9,8 +9,6 @@ import { buildWhatsAppUrl } from "@/data/sovlo";
 export function Footer() {
   const { t } = useLanguage();
   const waMain = buildWhatsAppUrl(t.footer.waMessages.main);
-  const waShipping = buildWhatsAppUrl(t.footer.waMessages.shipping);
-  const waExchange = buildWhatsAppUrl(t.footer.waMessages.exchange);
 
   return (
     <footer
@@ -58,22 +56,18 @@ export function Footer() {
           >
             {t.footer.links.sizeGuide}
           </Link>
-          <a
-            href={waShipping}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/kebijakan#pengiriman"
             className="text-[var(--off-white)] underline underline-offset-4"
           >
             {t.footer.links.shipping}
-          </a>
-          <a
-            href={waExchange}
-            target="_blank"
-            rel="noopener noreferrer"
+          </Link>
+          <Link
+            href="/kebijakan#penukaran"
             className="text-[var(--off-white)] underline underline-offset-4"
           >
             {t.footer.links.exchange}
-          </a>
+          </Link>
           <p className="mt-[var(--space-2)] text-[14px] text-[var(--off-white)]">
             <CopyrightYear />
           </p>

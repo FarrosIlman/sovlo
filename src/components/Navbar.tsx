@@ -64,7 +64,6 @@ export function Navbar() {
   ];
 
   const waMain = buildWhatsAppUrl(t.nav.waMessages.main);
-  const waShipping = buildWhatsAppUrl(t.nav.waMessages.shipping);
 
   useEffect(() => {
     const onScroll = () => {
@@ -114,14 +113,12 @@ export function Navbar() {
                 {t.nav.topLinks.sizeGuide}
               </Link>
               <span aria-hidden="true" className="h-3 w-px bg-[var(--taupe)]" />
-              <a
-                href={waShipping}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/kebijakan#pengiriman"
                 className="text-[var(--off-white)] underline underline-offset-4"
               >
                 {t.nav.topLinks.shipping}
-              </a>
+              </Link>
               <span aria-hidden="true" className="h-3 w-px bg-[var(--taupe)]" />
               <a
                 href={waMain}
@@ -273,6 +270,13 @@ export function Navbar() {
                 className="sovlo-section-title text-[var(--charcoal)] text-left"
               >
                 {t.nav.topLinks.sizeGuide}
+              </Link>
+              <Link
+                href="/kebijakan"
+                onClick={() => setMenuOpen(false)}
+                className="sovlo-section-title text-[var(--charcoal)] text-left"
+              >
+                {t.policy.breadcrumbCurrent}
               </Link>
               <Link
                 href="/#daftar-kabar"

@@ -75,8 +75,8 @@ export const PRODUCTS: ProductItem[] = [
     name: "Essential Relaxed Shirt",
     description: "Kerah terstruktur dengan potongan santai yang rapi sepanjang hari",
     color: "Off-White",
-    price: "",
-    availability: "coming_soon",
+    price: "Rp 199.000",
+    availability: "pre_order",
     availableSizes: ["S", "M", "L", "XL"],
     imageFile: "kemeja.jpg",
     gallery: [
@@ -101,8 +101,8 @@ export const PRODUCTS: ProductItem[] = [
     description:
       "Potongan lurus dengan lipit halus dan jatuh kain yang bersih dari pinggang",
     color: "Charcoal",
-    price: "",
-    availability: "coming_soon",
+    price: "Rp 229.000",
+    availability: "pre_order",
     availableSizes: ["S", "M", "L", "XL"],
     imageFile: "celana.jpg",
     gallery: [
@@ -126,8 +126,8 @@ export const PRODUCTS: ProductItem[] = [
     description:
       "Lapisan luar berstruktur ringan untuk transisi kasual ke formal",
     color: "Espresso",
-    price: "",
-    availability: "coming_soon",
+    price: "Rp 249.000",
+    availability: "pre_order",
     availableSizes: ["S", "M", "L", "XL"],
     imageFile: "overshirt.jpg",
     gallery: [
@@ -152,8 +152,8 @@ export const PRODUCTS: ProductItem[] = [
     description:
       "Kaus katun tebal berpotongan rapi sebagai dasar layering harian",
     color: "Warm Taupe",
-    price: "",
-    availability: "coming_soon",
+    price: "Rp 129.000",
+    availability: "pre_order",
     availableSizes: ["S", "M", "L", "XL"],
     imageFile: "kaus.jpg",
     gallery: ["/images/kaus.webp", "/images/bahan.webp", "/images/label.webp"],
@@ -173,7 +173,8 @@ export function getProductBySlug(slug: string): ProductItem | undefined {
 export const MATERIAL_POINTS: MaterialPoint[] = [
   {
     label: "Bahan",
-    value: "Katun pilihan bernapas — detail spesifikasi segera hadir",
+    value:
+      "Katun pilihan bernapas 150–240 GSM dengan jahitan rapat yang menjaga siluet rapi.",
   },
   {
     label: "Bordir tonal",
